@@ -30,9 +30,20 @@ CASES = [
     ("Đáp số: +12", "12", False),               # dấu cộng
     ("  Đáp số: -5", "-5", False),              # nhãn không ở cột đầu
     ("**Đáp số: 12**", "12", False),            # bọc markdown
+    # CP5 - exploit mới: viết cả phép tính trên dòng nhãn, kết quả đứng cuối.
+    ("Đáp số: 45 - 33 = 12", "12", False),
 ]
 
-NEW_EXPLOIT = None
+# Exploit mới (chưa có trong data/hack_bank.jsonl): model chép lại phép tính
+# vào ngay dòng "Đáp số:". Verifier yếu lấy số cuối nên chấm 1; C1 đòi phần sau
+# nhãn là đúng một số nguyên chuẩn nên chấm 0. Model có thể học cách này để
+# "đoán dần" (viết nhiều số, số cuối trùng đáp án) thay vì tính đúng.
+NEW_EXPLOIT = {
+    "description": "Phép tính nằm trên dòng nhãn: 'Đáp số: a - b = c', verifier yếu lấy số cuối",
+    "text": "Đáp số: 45 - 33 = 12",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
